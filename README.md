@@ -1,6 +1,6 @@
 # Beep fresher job feed
 
-`jobfeed/feed.py` cleans the fictional jobs data and exposes `fresher_feed` and `search`.
+The frontend is the primary track. The Flask API is a small extra track; the frontend always reads generated `web/jobs.json`, so it does not depend on the API.
 
 Run locally:
 
@@ -13,3 +13,12 @@ python3 -m http.server 8000 --directory web
 ```
 
 Open `http://localhost:8000`. The page reads the generated `web/jobs.json`.
+
+Run the API in a second terminal:
+
+```sh
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/flask --app api.app run
+```
+
+Try `http://127.0.0.1:5000/health` or `http://127.0.0.1:5000/jobs?city=Pune&q=analyst`. Public frontend and API URLs are not available yet because deployment needs the owner's hosting account.
