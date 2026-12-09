@@ -4,4 +4,4 @@ What I changed
 I fixed those shared functions in `jobfeed/feed.py`, added `search`, and export `web/jobs.json` with `scripts/export_jobs.py`.
 What I threw away
 I did not keep a second set of filter rules in JavaScript; the page uses the Python export.
-I could not deploy or push because that needs the owner's hosting and GitHub account.
+I could not deploy or push without the owner's accounts, and I did not run browser viewport checks.
