@@ -3,40 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17203A">
-  <meta name="description" content="A friendly fresher job feed with city and role filters.">
-  <title>Beep fresher jobs</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317203A'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23FFB020'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Handpicked fresher jobs from Beep.">
+  <title>Beep — Fresher jobs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M20 20h24v24H20z' fill='%234B63DC'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Beep fresher jobs home"><span aria-hidden="true"></span>Beep jobs</a>
-    <p id="job-count" aria-live="polite">Loading jobs</p>
+  <header class="hero">
+    <a class="brand" href="/" aria-label="Beep jobs home"><span aria-hidden="true">b</span> Beep jobs</a>
+    <div class="hero-copy">
+      <p class="eyebrow">Your first good move</p>
+      <h1>Fresher jobs, handpicked.</h1>
+      <p>Find a role that gets your career moving.</p>
+      <p id="trust-line" class="trust" aria-live="polite">Loading fresh opportunities…</p>
+    </div>
+    <p id="hero-count" class="hero-count" aria-live="polite"><strong>0</strong> jobs</p>
   </header>
   <main>
     <section class="controls" aria-label="Filter jobs">
-      <label class="search-label" for="search">Search by role or company</label>
-      <div class="search-wrap">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35M10.75 18a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5Z"/></svg>
-        <input id="search" type="search" placeholder="Search jobs or companies" autocomplete="off">
+      <div class="search-bar">
+        <div class="search-field">
+          <label class="sr-only" for="search">Search by role or company</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35M10.75 18a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5Z"/></svg>
+          <input id="search" type="search" placeholder="Search for job title or keywords" autocomplete="off">
+          <button class="icon-button clear-search" type="button" data-action="clear-search" aria-label="Clear search" hidden>×</button>
+        </div>
+        <div class="search-field location-field">
+          <label class="sr-only" for="location">Search for location</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-12a7 7 0 1 0-14 0c0 6.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg>
+          <input id="location" list="cities" placeholder="Search for location" autocomplete="off">
+          <datalist id="cities"></datalist>
+        </div>
+        <button class="search-button" type="button" data-action="submit-search">Search jobs</button>
+        <button class="cart-button" type="button" data-action="saved-cart" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span>Saved <span id="cart-count">0</span></span>
+        </button>
       </div>
-      <div id="city-chips" class="chips" aria-label="Filter by city"></div>
+      <div class="filter-actions">
+        <button class="filter-button" type="button" data-action="toggle-filters" aria-controls="filter-panel" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"/></svg> All filters
+        </button>
+        <button class="clear-all" type="button" data-action="clear">Clear all</button>
+      </div>
+      <div id="filter-panel" class="filter-row" hidden>
+        <div id="chips" class="chips" aria-label="Filter by city"></div>
+        <label class="sort-label sr-only" for="sort">Sort jobs</label>
+        <select id="sort"><option value="newest">Newest</option><option value="company">Company A–Z</option></select>
+      </div>
     </section>
-    <section aria-label="Fresher jobs">
-      <div id="status" class="status" aria-live="polite">Loading jobs…</div>
-      <div id="jobs" class="job-grid" hidden></div>
+    <section class="feed" aria-label="Fresher jobs">
+      <div class="feed-heading"><p id="result-count" aria-live="polite">Loading jobs</p></div>
+      <div id="status" class="status" aria-live="polite"></div>
+      <div id="jobs" class="job-grid" aria-live="polite"></div>
     </section>
   </main>
-  <template id="empty-state">
-    <div class="empty-state">
-      <p>No jobs match. Try another city or clear the search.</p>
-      <button type="button" class="clear-button">Clear filters</button>
-    </div>
-  </template>
+  <button id="back-to-top" class="back-top" type="button" data-action="top" aria-label="Back to top" hidden>↑</button>
   <script src="app.js" defer></script>
 </body>
 </html>
