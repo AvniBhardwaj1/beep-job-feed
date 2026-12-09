@@ -1,4 +1,15 @@
-# job-feed-starter (practice repo for a hiring task)
+# Beep fresher job feed
 
-A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
-Run the tests: `pip install pytest && pytest -q`. Three tests fail today. See `ISSUE.md`.
+`jobfeed/feed.py` cleans the fictional jobs data and exposes `fresher_feed` and `search`.
+
+Run locally:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install pytest
+.venv/bin/python -m pytest -q
+.venv/bin/python scripts/export_jobs.py
+python3 -m http.server 8000 --directory web
+```
+
+Open `http://localhost:8000`. The page reads the generated `web/jobs.json`.
