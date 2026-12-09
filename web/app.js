@@ -1,7 +1,14 @@
 const $ = selector => document.querySelector(selector);
-const elements = { chips: $('#chips'), jobs: $('#jobs'), status: $('#status'), search: $('#search'), location: $('#location'), cities: $('#cities'), sort: $('#sort'), clear: $('.clear-search'), count: $('#result-count'), heroCount: $('#hero-count'), trust: $('#trust-line'), top: $('#back-to-top'), cart: $('.cart-button'), cartCount: $('#cart-count'), panel: $('#filter-panel'), filterButton: $('.filter-button') };
+const elements = { chips: $('#chips'), jobs: $('#jobs'), status: $('#status'), search: $('#search'), location: $('#location'), cities: $('#cities'), sort: $('#sort'), clear: $('.clear-search'), count: $('#result-count'), heroCount: $('#hero-count'), trust: $('#trust-line'), top: $('#back-to-top'), cart: $('.cart-button'), cartCount: $('#cart-count'), panel: $('#filter-panel'), filterButton: $('.filter-button'), theme: $('#theme-toggle'), themeLabel: $('#theme-label') };
 const state = { jobs: [], city: 'All', savedOnly: false, saved: readSaved(), filtersOpen: false };
 let debounce;
+
+function readTheme() { try { return localStorage.getItem('beep-theme') || 'light'; } catch { return 'light'; } }
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  elements.themeLabel.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
+  try { localStorage.setItem('beep-theme', theme); } catch { /* Theme preference is optional. */ }
+}
 
 function readSaved() {
   try { return new Set(JSON.parse(localStorage.getItem('beep-saved') || '[]')); } catch { return new Set(); }
@@ -159,9 +166,11 @@ document.addEventListener('click', event => {
   if (target.dataset.action === 'clear') clearFilters();
   if (target.dataset.action === 'retry') loadJobs();
   if (target.dataset.action === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (target.dataset.action === 'theme') applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
 });
 for (const input of [elements.search, elements.location]) input.addEventListener('input', () => { clearTimeout(debounce); debounce = setTimeout(render, 150); });
 elements.sort.addEventListener('change', render);
 document.addEventListener('keydown', event => { if (event.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { event.preventDefault(); elements.search.focus(); } });
 addEventListener('scroll', () => { elements.top.hidden = scrollY < 500; }, { passive: true });
+applyTheme(readTheme());
 loadJobs();
