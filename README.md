@@ -1,5 +1,7 @@
 # Beep fresher job feed
 
+[Bug-fix walkthrough](docs/01-bug-fix-walkthrough.md) · [Feature walkthrough](docs/02-feature-build-walkthrough.md)
+
 The frontend is the primary track. The Flask API is a small extra track; the frontend always reads generated `web/jobs.json`, so it does not depend on the API.
 
 Run locally:
