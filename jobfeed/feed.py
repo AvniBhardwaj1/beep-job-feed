@@ -8,8 +8,8 @@ def load(path="data/jobs.json"):
         return json.load(f)
 
 def normalize_city(city):
-    c = city.strip()
-    return CITY_ALIASES.get(c, c.title())
+    c = str(city or "").strip()
+    return CITY_ALIASES.get(c.casefold(), c.title())
 
 def min_years(experience):
     """Smallest number of years a post accepts. 'Fresher'/'Internship' = 0."""
